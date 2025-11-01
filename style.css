@@ -1,0 +1,94 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background-color: #01162c;
+    color: #222;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    gap: 60px;
+    }
+
+/* ---------- Левая часть (изображение) ---------- */
+.tab-image {
+    width:600px;
+    height: 600px;
+    border-radius: 40px;
+    overflow: hidden;
+    display: none;
+}
+
+.tab-image.active {
+    display: block;
+}
+
+.tab-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ---------- Правая часть (контейнер вкладок) ---------- */
+.tab-card {
+    width: 600px;
+    height: 600px;
+    background-color: #b9ffe3;
+    border-radius: 15px;
+    padding: 25px 30px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+    /* ---------- Верхние вкладки ---------- */
+.tabs {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.tab {
+    flex: 1;
+    text-align: center;
+    padding: 10px 0;
+    cursor: pointer;
+    font-weight: 700;
+    color: #494848;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    transition: 0.3s;
+}
+
+.tab.active {
+    background-color: #fff;
+    color: #000;
+    font-weight: 800;
+    box-shadow: inset 0 -2px 0 #000;
+}
+
+/* ---------- Контент вкладок ---------- */
+.tab-content {
+    display: none;
+    animation: fade 0.3s ease;
+}
+
+.tab-content.active {
+    display: block;
+    font-size: 48px;
+    color: black;
+}
+
+@keyframes fade {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+p {
+    line-height: 1.6;
+    font-size: 16px;
+}
